@@ -1,0 +1,28 @@
+# Target configuration for authorized scanning
+# All targets must be within the allowed scope
+
+targets:
+  - url: "https://example.com/page.php?id=1"
+    method: "GET"
+    params:
+      - "id"
+      - "page"
+    notes: "Test parameter - authorized for security assessment"
+
+  - url: "https://example.com/search"
+    method: "POST"
+    data: "q=test"
+    params:
+      - "q"
+
+sources:
+  seed_urls:
+    - "https://example.com"
+  target_files: []
+  crawl: false
+
+discovery:
+  enabled: false
+  max_depth: 2
+  seed_urls:
+    - "https://app.example.com"

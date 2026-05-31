@@ -1,0 +1,68 @@
+# SQLMap Orchestration Wrapper Configuration
+# Authorized Security Testing Only
+
+sqlmap:
+  source_path: ""  # Path to sqlmap (leave empty for auto-discovery)
+  api_host: "127.0.0.1"
+  api_port: 8777
+
+scanning:
+  default_profile: "quick"
+  max_workers: 5
+  requests_per_second: 2
+  auto_approve: true
+  approval_required: false
+  concurrency:
+    max_concurrent_scans: 3
+    max_targets_per_scan: 100
+
+scope:
+  allowed_domains: []
+  excluded_domains: []
+  excluded_domains_file: "../links.txt"  # Path to domain blacklist file
+  allowed_paths: []
+  excluded_paths:
+    - "/logout"
+    - "/admin"
+    - "/wp-admin"
+  enforce_strict: true
+
+rate_limiting:
+  enabled: true
+  requests_per_second: 2
+  delay_between_requests: 0.5
+  max_retries: 3
+  backoff_factor: 2.0
+
+discovery:
+  enabled: true
+  max_crawl_depth: 2
+  max_urls: 500
+  respect_robots_txt: true
+  exclude_patterns:
+    - "\\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|pdf|zip|tar|gz)$"
+  user_agent: "Mozilla/5.0 (compatible; SecurityScanner/1.0; +https://example.com/bot)"
+
+storage:
+  database_path: "wrapper/data/scans.db"
+  results_retention_days: 90
+
+reporting:
+  default_format: "html"
+  output_dir: "wrapper/reports"
+  include_evidence: true
+  risk_threshold: "medium"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+  file: "wrapper/logs/wrapper.log"
+  max_size_mb: 100
+  backup_count: 5
+
+security:
+  require_authorization: true
+  authorization_token_env: "WRAPPER_AUTH_TOKEN"
+  audit_log: true
+  allowed_ips: []
+  dry_run_by_default: false

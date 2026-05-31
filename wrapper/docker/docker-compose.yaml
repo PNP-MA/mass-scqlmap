@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  # scanner: run one-off scan commands
+  scanner:
+    build:
+      context: ..
+      dockerfile: wrapper/docker/Dockerfile
+    container_name: scqlmap-wrapper
+    volumes:
+      - ./data:/app/wrapper/data
+      - ./logs:/app/wrapper/logs
+      - ./reports:/app/wrapper/reports
+      - ../config:/app/wrapper/config
+    environment:
+      - WRAPPER_AUTH_TOKEN=${WRAPPER_AUTH_TOKEN:-dev-token}
+      - PYTHONUNBUFFERED=1
+    command: ["--help"]
+    restart: "no"
+
+  # cli: interactive terminal session
+  cli:
+    build:
+      context: ..
+      dockerfile: wrapper/docker/Dockerfile
+    container_name: scqlmap-wrapper-cli
+    volumes:
+      - ./data:/app/wrapper/data
+      - ./logs:/app/wrapper/logs
+      - ./reports:/app/wrapper/reports
+      - ../config:/app/wrapper/config
+    environment:
+      - WRAPPER_AUTH_TOKEN=${WRAPPER_AUTH_TOKEN:-dev-token}
+      - PYTHONUNBUFFERED=1
+    stdin_open: true
+    tty: true
+    entrypoint: ["python", "-m", "wrapper.src.cli.cli"]
+    restart: "no"

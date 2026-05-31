@@ -1,0 +1,52 @@
+# Scan profile definitions
+
+profiles:
+  quick:
+    description: "Quick scan - minimal testing for fast results"
+    technique: "BEUSTQ"
+    level: 1
+    risk: 1
+    threads: 5
+    delay: 0
+    timeout: 30
+    retries: 1
+    random_agent: true
+    text_only: false
+    check_forms: true
+    check_headers: true
+    tamper_scripts: []
+
+  deep:
+    description: "Deep scan - thorough testing with maximum coverage"
+    technique: "BEUSTQ"
+    level: 5
+    risk: 3
+    threads: 2
+    delay: 1
+    timeout: 60
+    retries: 3
+    random_agent: true
+    text_only: false
+    check_forms: true
+    check_headers: true
+    tamper_scripts:
+      - "between"
+      - "randomcase"
+      - "comment"
+
+  stealth:
+    description: "Stealth scan - minimal noise, slow, and careful"
+    technique: "BEUSTQ"
+    level: 1
+    risk: 1
+    threads: 1
+    delay: 5
+    timeout: 120
+    retries: 0
+    random_agent: true
+    text_only: true
+    check_forms: true
+    check_headers: true
+    tamper_scripts:
+      - "space2comment"
+      - "between"
